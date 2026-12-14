@@ -1,0 +1,34 @@
+# LogDB ships as an agent skill: the code runs straight from scripts/ via
+# scripts/run.py. This file exists for development (pytest) and for anyone who
+# still wants `pip install .` to get a `logdb` command.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-db"
+dynamic = ["version"]
+description = "Import diagnostic logs into DuckDB for focused querying by people and AI agents"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+logdb = "logdb.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "logdb.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["scripts"]
+include = ["logdb*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]
